@@ -1,66 +1,78 @@
-# MIE Web Open Source Template
+# aw-summarizer
 
-Shared baseline files for MIE Web open source projects — Copilot instructions, `.gitignore`, and more.
+Simple script that turns [ActivityWatch](https://activitywatch.net/) signals into a grounded **work narrative** — not just numbers.
 
-## Apply to an Existing Project
+It reads your local ActivityWatch instance, builds a deterministic evidence brief (AFK-filtered, lock-screen noise removed), and asks Anthropic to write a short story of what you worked on. Guardrails in the brief and prompts keep the model from inventing activity in gaps between events.
 
-### Option 1 — `curl` one-liner
+## How it works
 
-```bash
-bash <(curl -sL https://raw.githubusercontent.com/mieweb/template-mieweb-opensource/main/apply.sh)
+```mermaid
+flowchart TD
+    AW[ActivityWatch localhost:5600] --> Fetch[summarize.py fetch and filter]
+    Fetch --> Brief[Evidence brief timeline gaps totals]
+    Brief --> LLM[Anthropic narrative temp 0]
+    LLM --> Out[Markdown work narrative]
 ```
 
-### Option 2 — `npx` (Node.js 18+)
+1. Query window activity intersected with not-AFK time.
+2. Exclude system lock/idle apps (`loginwindow`, `ScreenSaverEngine`, `LockScreen`).
+3. Enrich with web and editor events when available.
+4. Emit a compact evidence brief (timeline, gap ledger, coverage).
+5. Send the brief to Anthropic with prompts under `prompts/`.
+6. Print Markdown. Use `--brief-only` to skip the model and see only the facts.
 
-The `npx` support lives on the [`npx` branch](https://github.com/mieweb/template-mieweb-opensource/tree/npx) to keep `main` clean as a template.
+## Prerequisites
 
-```bash
-npx github:mieweb/template-mieweb-opensource#npx
-```
+- Python 3.10+
+- [ActivityWatch](https://activitywatch.net/) running locally (default `http://localhost:5600`)
+- An Anthropic API key
 
-### What it does
-
-1. Fetches each template file from this repo
-2. Checks if it already exists in your project
-3. If it **doesn't exist** → prompts to **create** or skip
-4. If it **exists but differs** → prompts to:
-   - **(o)verwrite** — replace with the template version
-   - **(a)ppend** — add the template content at the end
-   - **(m)erge** — deduplicate lines (great for `.gitignore`)
-   - **(s)kip** — leave your file untouched
-5. If it's **already identical** → skips automatically
-
-### Template files included
-
-| File | Purpose |
-|------|---------|
-| `.github/copilot-instructions.md` | Code quality, accessibility, i18n, docs standards for GitHub Copilot |
-| `.gitignore` | Standard ignores for Node.js projects |
-
-## Adding new template files
-
-Edit the `TEMPLATE_FILES` array in:
-
-- [apply.sh](apply.sh) (shell script — always on `main`)
-- `bin/apply-template.mjs` (Node.js CLI — on the [`npx` branch](https://github.com/mieweb/template-mieweb-opensource/tree/npx))
-
-## Starting a new project
-
-1. Use this repo as a [GitHub template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
-2. Replace this README with your own — consider [Working Backwards](https://docs.google.com/document/d/1zxa0Rgq56xGHOgY51DbZJVUlWMRh2pbd6AupVYI9IZc)
-3. Use `npx create` to scaffold your framework
-4. Use API-first thinking (no UI-first)
-
-## MIE Web UI (HTML projects only)
-
-If your project is an **HTML project with a UI**, consider using the [MIE Web UI component library](https://ui.mieweb.org/):
+## Setup
 
 ```bash
-npm install @mieweb/ui
-# or
-yarn add @mieweb/ui
-# or
-pnpm add @mieweb/ui
+git clone https://github.com/SarkarShubhdeep/aw-summarizer.git
+cd aw-summarizer
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# edit .env: set ANTHROPIC_API_KEY and ANTHROPIC_MODEL
 ```
 
-> **Note:** This only applies to HTML/UI projects. If your project is Python, a pure API, or another non-UI stack, skip this step.
+## Usage
+
+```bash
+python summarize.py --last 8h
+python summarize.py --from "2026-08-14 09:00" --to "2026-08-14 17:00"
+python summarize.py --last 1d --brief-only
+```
+
+## Project layout
+
+```
+aw-summarizer/
+  summarize.py              # fetch → brief → Anthropic → Markdown
+  prompts/
+    narrative_system.md     # guardrail rules for the model
+    narrative_user.tmpl     # wraps the evidence brief
+  .env.example              # ANTHROPIC_API_KEY, ANTHROPIC_MODEL
+  requirements.txt
+  .github/copilot-instructions.md
+  .cursor/rules/            # Cursor rules derived from Copilot instructions
+```
+
+## Guardrails (why the narrative stays honest)
+
+- Only AFK-filtered, lock-screen-excluded events reach the model.
+- Gaps (away / no-data / locked) are listed explicitly as `away`, not as work.
+- Prompt rules: use only the brief; do not invent apps or tasks; label Observed vs Likely; say "unclear" when intent is ambiguous; keep it short if coverage is low.
+- Anthropic is called with temperature `0`.
+- `--brief-only` prints the deterministic brief with no LLM.
+
+## Status
+
+Scaffold and conventions are in place. The `summarize.py` script and prompt files are the next implementation step (see the project plan under `.cursor/plans/`).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

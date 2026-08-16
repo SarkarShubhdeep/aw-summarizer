@@ -1,0 +1,20 @@
+---
+description: AW Summarizer project shape — single script, evidence brief, Anthropic narrative
+alwaysApply: true
+---
+
+# AW Summarizer
+
+Simple script that turns ActivityWatch signals into a grounded work narrative.
+
+## Shape
+- Keep one main script (`summarize.py`): fetch → evidence brief → Anthropic → Markdown.
+- No packaged CLI, no multi-module split unless explicitly requested.
+- Anthropic key/model live in `.env` (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`). Never commit secrets.
+- Prompts live under `prompts/` (`narrative_system.md`, `narrative_user.tmpl`).
+
+## Data and guardrails
+- Query local ActivityWatch (`localhost:5600`); use AFK filtering and exclude lock-screen apps (`loginwindow`, `ScreenSaverEngine`, `LockScreen`).
+- Build a deterministic evidence brief (timeline, gap ledger, totals, coverage). Gaps are `away` / unknown — never invent work for them.
+- The LLM writes the narrative from the brief only (temperature 0). Support `--brief-only` for facts without the model.
+- Prefer KISS: light merging of events; let Anthropic do interpretation.

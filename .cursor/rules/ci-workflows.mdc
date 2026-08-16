@@ -1,0 +1,12 @@
+---
+description: Script-first GitHub Actions workflow conventions
+globs: .github/workflows/**
+alwaysApply: false
+---
+
+# GitHub Actions
+
+- **Script-first**: workflows call scripts that can also run locally.
+- **Local parity**: developers should reproduce CI failures with the same local commands.
+- **Thin wrappers**: keep Actions simple; put complex logic in scripts, not YAML.
+- **Easy debugging**: when CI fails, the fix path starts with running the script locally.

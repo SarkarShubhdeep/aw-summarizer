@@ -1,0 +1,20 @@
+---
+description: Mermaid-first diagrams and documentation standards
+alwaysApply: true
+---
+
+# Documentation
+
+## Diagrams
+- Prefer Mermaid over ASCII art for workflows, architecture, and flowcharts.
+- Use memorable node names (`Engine`, `Auth`, `Server`), not single letters.
+- Choose diagram types intentionally:
+  - `graph TB` / `graph LR` for architecture
+  - `flowchart TD` for process flows
+  - `sequenceDiagram` for API interactions
+  - `gitgraph` for branch/release strategies
+
+## Standards
+- Keep docs DRY — reference other docs instead of duplicating.
+- Use clear cross-references between related files.
+- Update architecture/docs when workflow or behavior changes.

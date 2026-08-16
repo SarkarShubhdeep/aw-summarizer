@@ -1,0 +1,14 @@
+---
+description: Smallest viable change and PR-oriented edit discipline
+alwaysApply: true
+---
+
+# Pull Request Philosophy
+
+- **Smallest viable change**: make the smallest change that fully solves the problem.
+- **Fewest files first**: start with the minimal number of files required.
+- **No sweeping edits**: split broad refactors or multi-module changes, or propose them as new components.
+- **Isolated improvements**: if a change grows complex, extract a new function instead of editing many areas.
+- **Direct requests only**: large refactors or architecture shifts only when explicitly requested.
+- **Update the docs**: keep README and related docs in sync with behavior changes in the same change set.
+- **Show UI changes**: if UI ever exists, include before/after screenshots (or a short clip) in the PR.

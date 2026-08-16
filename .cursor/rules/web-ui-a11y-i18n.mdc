@@ -1,0 +1,27 @@
+---
+description: HTML/CSS, accessibility, and i18n rules (only if a web UI is added)
+globs: "**/*.{html,css,scss,sass,jsx,tsx,vue}"
+alwaysApply: false
+---
+
+# Web UI, Accessibility, and I18N
+
+These rules apply only if this project gains a web UI. The current summarizer is a Python script with no UI.
+
+## HTML & CSS
+- Semantic class names on structural elements.
+- Keep CSS scoped and minimal; avoid global resets that break unrelated defaults.
+- Prefer SASS/SCSS per component when styling is introduced.
+
+## Accessibility
+- Interactive elements need appropriate ARIA roles/labels (`aria-label`, `aria-labelledby`, `aria-describedby`).
+- Prefer semantic HTML.
+- Announce dynamic updates with `aria-live`; keep logical tab order and visible focus.
+
+## Internationalization
+- Externalize user-facing text for translation.
+- Localize date/time/number/currency; support Unicode and RTL layouts when relevant.
+
+## MCP browser testing
+- If using Playwright MCP, do not close the browser unless the user asks.
+- Leave the session open for the user after navigation or testing.

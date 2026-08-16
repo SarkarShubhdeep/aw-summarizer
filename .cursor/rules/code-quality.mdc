@@ -1,0 +1,36 @@
+---
+description: DRY, KISS, folder clarity, refactoring, and dead-code rules
+alwaysApply: true
+---
+
+# Code Quality
+
+## DRY
+- Do not duplicate code — extract shared logic into a reusable function.
+- Keep a single source of truth for each piece of knowledge.
+- When duplication appears, eliminate it immediately.
+
+## KISS
+- Prefer the simplest solution that works.
+- Do not add complexity for hypothetical future needs.
+- Use clear, self-documenting names; keep functions small and focused.
+
+## Folders
+- Every folder needs a clear organizing purpose.
+- Do not leave unexplained loose files; add a short note or README if relationships are not obvious.
+
+## Refactoring
+- Refactor as you work, in small safe steps that preserve external behavior.
+- Run tests before and after when tests exist.
+
+## Dead code
+- Delete unused code when identified.
+- Move significant removed code to `.attic/` with a short note explaining why.
+- Do not let dead code accumulate in the active tree.
+
+## Checklist
+- [ ] No duplication
+- [ ] Simplest workable solution
+- [ ] Names are self-documenting
+- [ ] Functions are small and focused
+- [ ] Dead code removed or archived
