@@ -85,7 +85,7 @@ env/
 .ruff_cache/
 
 # Local run outputs
-runs/
+
 *.brief.json
 *.brief.md
 
