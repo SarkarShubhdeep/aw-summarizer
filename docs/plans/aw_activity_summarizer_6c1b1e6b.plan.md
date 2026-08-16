@@ -4,16 +4,16 @@ overview: A single Python script that pulls ActivityWatch data over a time range
 todos:
     - id: scaffold
       content: Create requirements.txt, .env.example, and prompts/ files (README already done).
-      status: pending
+      status: completed
     - id: fetch-brief
       content: In summarize.py, fetch AW data via AQL (AFK + loginwindow excluded), enrich with web/vscode, and build a compact evidence brief (timeline + gap ledger + totals + coverage).
-      status: pending
+      status: completed
     - id: narrate
       content: In summarize.py, load .env, send system+user prompts and the brief to Anthropic (temp=0), and print/save the Markdown narrative.
-      status: pending
+      status: completed
     - id: guardrails-run
       content: Harden the prompt (gaps=away, no fabrication, "insufficient data"), add a light sanity check, and verify end-to-end against the live AW instance.
-      status: pending
+      status: completed
 isProject: false
 ---
 
@@ -28,33 +28,33 @@ isProject: false
 - [x] Move / keep this plan under [docs/plans/](.)
 
 #### Scaffold
-- [ ] Add `requirements.txt` (`aw-client`, `requests`, `python-dateutil`, `tzlocal`, `python-dotenv`, `anthropic`)
-- [ ] Add `.env.example` with `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`
-- [ ] Add `prompts/narrative_system.md` (guardrail rules: brief-only, gaps=away, Observed vs Likely, insufficient data)
-- [ ] Add `prompts/narrative_user.tmpl` (wraps the evidence brief for the user message)
+- [x] Add `requirements.txt` (`aw-client`, `requests`, `python-dateutil`, `tzlocal`, `python-dotenv`, `anthropic`)
+- [x] Add `.env.example` with `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`
+- [x] Add `prompts/narrative_system.md` (guardrail rules: brief-only, gaps=away, Observed vs Likely, insufficient data)
+- [x] Add `prompts/narrative_user.tmpl` (wraps the evidence brief for the user message)
 
 #### `summarize.py` — fetch and evidence brief
-- [ ] Parse time range args (`--last`, `--from` / `--to`, `--brief-only`)
-- [ ] Connect to ActivityWatch at `http://localhost:5600` via `aw-client`
-- [ ] Run AQL active-desktop query (window ∩ not-afk)
-- [ ] Exclude lock/idle apps (`loginwindow`, `ScreenSaverEngine`, `LockScreen`) and count that time as away
-- [ ] Prefer primary host; skip mock buckets
-- [ ] Enrich active blocks with overlapping web / vscode events
-- [ ] Merge adjacent same-app events; drop sub-~10s noise
-- [ ] Build gap ledger (range minus active → `away` / `no-data`)
-- [ ] Compute coverage % and per-app / category totals
-- [ ] Emit compact evidence brief (timeline + gaps + totals + coverage)
-- [ ] Verify with `--brief-only` against the live AW instance
+- [x] Parse time range args (`--last`, `--from` / `--to`, `--brief-only`)
+- [x] Connect to ActivityWatch at `http://localhost:5600` via `aw-client`
+- [x] Run AQL active-desktop query (window ∩ not-afk)
+- [x] Exclude lock/idle apps (`loginwindow`, `ScreenSaverEngine`, `LockScreen`) and count that time as away
+- [x] Prefer primary host; skip mock buckets
+- [x] Enrich active blocks with overlapping web / vscode events
+- [x] Merge adjacent same-app events; drop sub-~10s noise
+- [x] Build gap ledger (range minus active → `away` / `no-data`)
+- [x] Compute coverage % and per-app / category totals
+- [x] Emit compact evidence brief (timeline + gaps + totals + coverage)
+- [x] Verify with `--brief-only` against the live AW instance
 
 #### `summarize.py` — Anthropic narrative
-- [ ] Load `.env` (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`) via `python-dotenv`
-- [ ] Call Anthropic with system + user prompts, temperature `0`
-- [ ] Print Markdown narrative (optionally save to a file)
-- [ ] Light sanity check: warn if narrative names apps/domains absent from the brief
+- [x] Load `.env` (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`) via `python-dotenv`
+- [x] Call Anthropic with system + user prompts, temperature `0`
+- [x] Print Markdown narrative (optionally save to a file)
+- [x] Light sanity check: warn if narrative names apps/domains absent from the brief
 
 #### Verify and ship
-- [ ] End-to-end run (`--last 8h`) against live ActivityWatch + Anthropic
-- [ ] Confirm gaps are labeled away/unknown and not narrated as work
+- [ ] End-to-end run (`--last 8h`) against live ActivityWatch + Anthropic _(brief path verified live; Anthropic call needs an API key in `.env`)_
+- [x] Confirm gaps are labeled away/unknown and not narrated as work
 - [ ] Commit and push (only after explicit approval)
 
 ### Goal

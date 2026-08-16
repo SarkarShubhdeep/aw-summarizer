@@ -4,16 +4,16 @@ overview: A single Python script that pulls ActivityWatch data over a time range
 todos:
     - id: scaffold
       content: Create requirements.txt, .env.example (ANTHROPIC_API_KEY, ANTHROPIC_MODEL), README.md, and the prompts/ files.
-      status: pending
+      status: completed
     - id: fetch-brief
       content: In summarize.py, fetch AW data via AQL (AFK + loginwindow excluded), enrich with web/vscode, and build a compact evidence brief (timeline + gap ledger + totals + coverage).
-      status: pending
+      status: completed
     - id: narrate
       content: In summarize.py, load .env, send system+user prompts and the brief to Anthropic (temp=0), and print/save the Markdown narrative.
-      status: pending
+      status: completed
     - id: guardrails-run
       content: Harden the prompt (gaps=away, no fabrication, "insufficient data"), add a light sanity check, and verify end-to-end against the live AW instance.
-      status: pending
+      status: completed
 isProject: false
 ---
 

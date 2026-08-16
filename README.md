@@ -71,7 +71,11 @@ aw-summarizer/
 
 ## Status
 
-Scaffold and conventions are in place. The `summarize.py` script and prompt files are the next implementation step (see the project plan under `.cursor/plans/`).
+Implemented and working. `summarize.py`, the prompts, and the deterministic
+evidence brief are in place; the brief pipeline is verified against a live
+ActivityWatch instance. Add your `ANTHROPIC_API_KEY` to `.env` to enable the
+narrative step (`--brief-only` works without a key). See the project plan under
+`docs/plans/`.
 
 ## License
 
